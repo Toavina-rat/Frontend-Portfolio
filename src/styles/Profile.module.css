@@ -1,0 +1,75 @@
+/* Mise à jour des couleurs pour le thème orange */
+
+.active-nav {
+    background-color: #FFA500 !important;
+    color: white !important;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 165, 0, 0.2) !important;
+}
+
+
+/* Style du logo avec dégradé orange */
+
+.logoText {
+    font-size: 1.8rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #FFA500, #FFD700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.logoText span {
+    background: linear-gradient(135deg, #FF8C00, #FFA500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* Animation de glow orange */
+
+@keyframes orangeGlow {
+    0% {
+        text-shadow: 0 0 10px rgba(255, 165, 0, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(255, 165, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.4);
+    }
+    100% {
+        text-shadow: 0 0 10px rgba(255, 165, 0, 0.3);
+    }
+}
+
+.logoText {
+    animation: orangeGlow 3s infinite;
+}
+
+
+/* Personnalisation du bouton toggler */
+
+.navbar-toggler {
+    background-color: rgba(255, 165, 0, 0.2) !important;
+    border: 1px solid rgba(255, 165, 0, 0.3) !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 165, 0, 0.25) !important;
+}
+
+
+/* Style des icônes */
+
+.nav-link span:first-child {
+    color: #FFA500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover span:first-child {
+    color: #FFD700;
+}
+
+.nav-link.active-nav span:first-child {
+    color: white !important;
+}
