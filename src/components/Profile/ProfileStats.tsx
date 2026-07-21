@@ -155,9 +155,9 @@ const ProfileStats: React.FC = () => {
       </motion.h3>
 
       <div className="container">
-        <div className="row g-4">
+        <div className="row g-3 g-md-4">
           {stats.map((stat, index) => (
-            <div key={index} className="col-md-3 col-6">
+            <div key={index} className="col-12 col-sm-6 col-lg-3">
               <motion.div 
                 className="card text-center p-4 h-100 border-0 shadow-sm"
                 initial={{ opacity: 0, y: 30 }}

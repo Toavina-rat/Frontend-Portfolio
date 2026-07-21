@@ -44,9 +44,9 @@ const ProfileSkills: React.FC = () => {
       </motion.h3>
 
       <div className="container">
-        <div className="row">
+        <div className="row g-3 g-md-4">
           {Object.entries(skills).map(([category, skillList], catIndex) => (
-            <div key={category} className="col-md-4 mb-4">
+            <div key={category} className="col-12 col-md-6 col-lg-4 mb-3 mb-md-4">
               <motion.div 
                 className="card h-100 border-0 shadow-sm"
                 initial={{ opacity: 0, y: 30 }}

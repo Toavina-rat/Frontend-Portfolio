@@ -16,17 +16,17 @@ const ProfileHeader: React.FC = () => {
   ];
 
   return (
-    <div className="min-vh-100 d-flex flex-column">
+    <div className="py-4 py-md-5 d-flex flex-column justify-content-center align-items-center">
       {/* Main Content - Centered */}
       <motion.div 
-        className="flex-grow-1 d-flex align-items-center"
+        className="w-100 d-flex align-items-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
-        <div className="container">
+        <div className="container px-2 px-md-3">
           <div className="row justify-content-center">
-            <div className="col-lg-8 text-center">
+            <div className="col-12 col-lg-9 text-center">
               {/* Badge Disponible */}
               <motion.div
                 initial={{ scale: 0, opacity: 0 }}
@@ -47,21 +47,50 @@ const ProfileHeader: React.FC = () => {
                 transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
                 className="mb-4"
               >
-                <div className="position-relative d-inline-block">
-                  <img 
-                    src="images/pdp.png" 
-                    alt="John Doe" 
-                    className="rounded-circle border border-4 border-primary"
-                    width="150"
-                    height="150"
-                    style={{ objectFit: 'cover' }}
+                {/* Anneau décoratif animé */}
+                <div style={{ position: 'relative', display: 'inline-block' }}>
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                    style={{
+                      position: 'absolute',
+                      inset: '-6px',
+                      borderRadius: '50%',
+                      background: 'conic-gradient(from 0deg, #6c5ce7, #a8a4e6, #FFA500, #6c5ce7)',
+                      zIndex: 0,
+                    }}
                   />
+                  <div
+                    style={{
+                      position: 'relative',
+                      width: '150px',
+                      height: '150px',
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      border: '4px solid transparent',
+                      background: '#1a1a2e',
+                      zIndex: 1,
+                    }}
+                  >
+                    <img
+                      src="images/pdp.png"
+                      alt="Toavina RATOVOARIMANANA"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center top',
+                        display: 'block',
+                      }}
+                    />
+                  </div>
                 </div>
               </motion.div>
 
               {/* Nom et titre */}
               <motion.h1 
-                className="display-3 fw-bold mb-3"
+                className="display-4 display-md-3 fw-bold mb-3 text-wrap"
+                style={{ fontSize: 'clamp(2rem, 6vw, 3.5rem)' }}
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.5 }}
@@ -71,6 +100,7 @@ const ProfileHeader: React.FC = () => {
 
               <motion.h2 
                 className="h3 text-primary mb-4"
+                style={{ fontSize: 'clamp(1.2rem, 3.5vw, 1.75rem)' }}
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.6 }}

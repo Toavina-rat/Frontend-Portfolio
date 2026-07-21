@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane, FaComments, FaHandshake, FaRocket } from 'react-icons/fa';
+import emailjs from '@emailjs/browser';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 interface ContactInfo {
@@ -57,47 +58,46 @@ const ProfileContact: React.FC = () => {
     setSubmitStatus(null);
     
     try {
-      const backendUrl = 'http://localhost:5000/api/send-email';
-      
-      console.log('📤 Envoi des données:', formData);
-      
-      const response = await fetch(backendUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData)
-      });
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'VOTRE_SERVICE_ID';
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'VOTRE_TEMPLATE_ID';
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'VOTRE_PUBLIC_KEY';
 
-      // Vérifier si la réponse est valide
-      let data;
-      try {
-        data = await response.json();
-      } catch (jsonError) {
-        console.error('❌ Erreur parsing JSON:', jsonError);
-        throw new Error('Réponse invalide du serveur');
+      if (serviceId === 'VOTRE_SERVICE_ID' || templateId === 'VOTRE_TEMPLATE_ID' || publicKey === 'VOTRE_PUBLIC_KEY') {
+        throw new Error("Clé EmailJS non configurée. Veuillez ajouter vos clés dans le fichier .env.local (voir VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY).");
       }
 
-      console.log('📥 Réponse du serveur:', data);
+      console.log('📤 Envoi de l\'email via EmailJS:', formData);
 
-      if (response.ok && data.success) {
+      const response = await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: formData.name,
+          reply_to: formData.email,
+          from_email: formData.email,
+          message: formData.message,
+          to_email: 'toavinaratovoarimanana@gmail.com'
+        },
+        publicKey
+      );
+
+      console.log('📥 Réponse EmailJS:', response);
+
+      if (response.status === 200) {
         setSubmitStatus('success');
         setFormData({ name: '', email: '', message: '' });
       } else {
         setSubmitStatus('error');
-        setErrorMessage(data.error || 'Erreur lors de l\'envoi du message');
+        setErrorMessage('Erreur lors de l\'envoi du message');
       }
     } catch (error) {
       console.error('❌ Erreur détaillée:', error);
       setSubmitStatus('error');
       
-      // Messages d'erreur plus spécifiques
-      if (error instanceof TypeError && error.message === 'Failed to fetch') {
-        setErrorMessage('❌ Impossible de contacter le serveur. Vérifiez que le backend est démarré sur http://localhost:5000');
-      } else if (error instanceof Error) {
+      if (error instanceof Error) {
         setErrorMessage(`❌ ${error.message}`);
       } else {
-        setErrorMessage('❌ Erreur inattendue. Vérifiez la console pour plus de détails.');
+        setErrorMessage('❌ Erreur inattendue lors de l\'envoi.');
       }
     } finally {
       setIsSubmitting(false);
@@ -154,8 +154,8 @@ const ProfileContact: React.FC = () => {
       </motion.div>
 
       <div className="container">
-        <div className="row justify-content-center">
-          <div className="col-md-5 mb-4 mb-md-0">
+        <div className="row justify-content-center g-4">
+          <div className="col-12 col-md-5 mb-4 mb-md-0">
             <motion.div 
               className="bg-white p-4 rounded-3 shadow-sm h-100"
               initial={{ opacity: 0, x: -30 }}
@@ -168,14 +168,15 @@ const ProfileContact: React.FC = () => {
                 <motion.a
                   key={index}
                   href={info.link}
-                  className="d-flex align-items-center text-decoration-none text-dark mb-4"
+                  className="d-flex align-items-center text-decoration-none text-dark mb-4 text-break"
                   whileHover={{ x: 10 }}
                   transition={{ type: "spring", stiffness: 300 }}
+                  style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}
                 >
-                  <span className="bg-primary bg-opacity-10 p-3 rounded-circle me-3 text-primary">
+                  <span className="bg-primary bg-opacity-10 p-3 rounded-circle me-3 text-primary flex-shrink-0">
                     {info.icon}
                   </span>
-                  <span>{info.text}</span>
+                  <span style={{ fontSize: 'clamp(0.85rem, 3vw, 1rem)' }}>{info.text}</span>
                 </motion.a>
               ))}
 
@@ -188,7 +189,7 @@ const ProfileContact: React.FC = () => {
             </motion.div>
           </div>
 
-          <div className="col-md-7">
+          <div className="col-12 col-md-7">
             <motion.form 
               className="bg-white p-4 rounded-3 shadow-sm"
               onSubmit={handleSubmit}

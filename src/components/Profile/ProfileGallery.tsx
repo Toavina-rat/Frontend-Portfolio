@@ -25,38 +25,28 @@ const ProfileGallery: React.FC = () => {
   const projects: Project[] = [
     {
       id: 1,
-      title: 'Tech Store',
-      category: 'vue',
-      description: 'Application de gestion vente materièle informatique.',
-      tech: ['Vue.js', 'Laravel', 'Mysql'],
+      title: "MIKOLO EVENT'S",
+      category: 'java',
+      description: 'Application desktop robuste développée en Java pour la gestion événementielle (réservation, billetterie et spectacles) couplée à une base de données MySQL.',
+      tech: ['Java', 'MySQL', 'Desktop'],
       github: 'https://github.com',
       demo: 'https://demo.com'
     },
     {
       id: 2,
-      title: 'SITE E-COMMERCE',
-      category: 'react',
-      description: 'Plateforme de commerce en ligne moderne, offrant une expérience utilisateur fluide et sécurisée pour les achats en ligne.',
-      tech: ['React'],
+      title: 'EDUNOVA',
+      category: 'fullstack',
+      description: "Plateforme web complète de gestion scolaire (élèves, cours, notes et administration) avec backend Laravel API et frontend Next.js connecté à MySQL.",
+      tech: ['Next.js', 'Laravel', 'MySQL', 'REST API'],
       github: 'https://github.com',
-      demo: 'https://demo.com'
-    },
-    {
-      id: 3,
-      title: 'DASHBOARD ANALYTIQUE',
-      category: 'react',
-      description: 'Dashboard interactif pour la visualisation de données en temps réel avec graphiques dynamiques.',
-      tech: ['React', 'Express'],
-      github: 'https://github.com',
-      demo: 'https://demo.com'
+      demo: 'https://edunova.mg'
     }
   ];
 
   const categories: Category[] = [
     { id: 'all', label: 'Tous' },
-    { id: 'react', label: 'React' },
-    { id: 'vue', label: 'Vue.js' },
-    { id: 'javascript', label: 'JavaScript' }
+    { id: 'fullstack', label: 'Web / Fullstack' },
+    { id: 'java', label: 'Desktop / Java' }
   ];
 
   const filteredProjects = filter === 'all' 
@@ -96,10 +86,10 @@ const ProfileGallery: React.FC = () => {
         </div>
 
         {/* Grille de projets - Style comme dans l'image avec champs noirs */}
-        <div className="row g-4">
+        <div className="row g-3 g-md-4">
           <AnimatePresence>
             {displayedProjects.map(project => (
-              <div key={project.id} className="col-md-6 col-lg-4">
+              <div key={project.id} className="col-12 col-md-6 col-lg-4">
                 <motion.div
                   className="card h-100 border-0"
                   layout
